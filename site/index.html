@@ -12,6 +12,7 @@
         --fg: #1f1d1b;
         --muted: #5c5752;
         --accent: #6b2d6b;
+        --accent-hover: #4f1f4f;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -19,6 +20,7 @@
           --fg: #f2efea;
           --muted: #b3ada6;
           --accent: #d9a6d9;
+          --accent-hover: #e3bce3;
         }
       }
       * { box-sizing: border-box; }
@@ -48,7 +50,10 @@
         text-decoration: underline;
         text-underline-offset: 0.2em;
       }
-      a:hover { text-decoration-thickness: 2px; }
+      a:hover {
+        color: var(--accent-hover);
+        text-decoration-thickness: 2px;
+      }
       a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
     </style>
   </head>
