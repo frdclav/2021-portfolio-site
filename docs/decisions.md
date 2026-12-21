@@ -29,3 +29,6 @@ A short log of notable decisions made in this repo and why.
   step. Revisit if a second maintainer joins, or if Claude Ship becomes
   available (e.g. a plan upgrade).
 - Enabled `allow_auto_merge` on the repo so PRs can opt into auto-merge.
+- Branch ruleset `main-build-check` on `main` is active: requires a PR with
+  0 approvals and the `build` check. Verified end-to-end with a throwaway
+  PR that auto-merged once its build check passed.
