@@ -10,8 +10,9 @@ Guidance for working on this repo.
 
 ## Install, run, build
 
-Gatsby 3 needs **Node 12–16** (newer Node versions can fail to build). Use a Node
-version manager to install a matching version, then:
+Gatsby 3 needs **Node 12–16** (newer Node versions can fail to build; verified
+working on Node 16.20.2). Use a Node version manager to install a matching
+version, then:
 
 ```sh
 npm install
