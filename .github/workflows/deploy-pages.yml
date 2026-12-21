@@ -21,17 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "16"
-          cache: "npm"
-
-      - run: npm ci
-      - run: npm run build
+      - run: ./scripts/check-site.sh
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: site
 
   deploy:
     needs: build
