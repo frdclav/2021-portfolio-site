@@ -32,3 +32,16 @@ A short log of notable decisions made in this repo and why.
 - Branch ruleset `main-build-check` on `main` is active: requires a PR with
   0 approvals and the `build` check. Verified end-to-end with a throwaway
   PR that auto-merged once its build check passed.
+
+## 2026-12-21 — Host frdc.info on GitHub Pages
+
+- Added `.github/workflows/deploy-pages.yml`: on every push to `main` (and
+  on manual run) it builds the Gatsby site on Node 16 and publishes
+  `public/` with `actions/deploy-pages`. Puts the current site live ahead of
+  the Astro rebuild.
+- Added `static/CNAME` (`frdc.info`); Gatsby copies it into `public/`. With
+  Actions-based Pages the custom domain is really set in repo Settings →
+  Pages, so the file is a record of intent rather than the source of truth.
+- DNS stays at Squarespace (Google Cloud DNS nameservers). The old Netlify
+  site that used to serve frdc.info is being retired.
+- Repo is public, so Pages is free.
