@@ -14,3 +14,18 @@ A short log of notable decisions made in this repo and why.
   hosted on Gatsby Cloud).
 - Did not upgrade Gatsby, React, or Bootstrap, and made no design or hosting
   changes — out of scope for this cleanup.
+
+## 2026-12-21 — CI build check + auto-merge, no required approval (#20)
+
+- Claude Ship (automated PR review/approval) needs a Team or Enterprise
+  Claude plan; this account is on Pro, so it's not available. Went with
+  free, GitHub-native automation instead: a build check plus auto-merge.
+- Added `.github/workflows/build.yml`, which runs `npm ci && npm run build`
+  on Node 16 for every PR into `main` and on pushes to `main`.
+- The branch ruleset on `main` requires that build check but does **not**
+  require any approvals. There's one maintainer, and GitHub never counts a
+  PR author's own approval, so a required-approval rule would block
+  auto-merge forever. The tradeoff: PRs merge on green CI with no review
+  step. Revisit if a second maintainer joins, or if Claude Ship becomes
+  available (e.g. a plan upgrade).
+- Enabled `allow_auto_merge` on the repo so PRs can opt into auto-merge.
