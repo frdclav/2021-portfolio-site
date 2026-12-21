@@ -32,3 +32,25 @@ A short log of notable decisions made in this repo and why.
 - Branch ruleset `main-build-check` on `main` is active: requires a PR with
   0 approvals and the `build` check. Verified end-to-end with a throwaway
   PR that auto-merged once its build check passed.
+
+## 2026-12-21 — Automatic AI review on every PR, comment-only (#25)
+
+- Added two review workflows that run side by side on every PR into `main`:
+  - `claude-review.yml`: the Claude Code GitHub Action with the
+    `code-review` plugin, authenticated with a `CLAUDE_CODE_OAUTH_TOKEN`
+    secret so it runs on the owner's Claude plan (works on Pro; Claude's
+    managed Code Review product needs Team or Enterprise).
+  - `pr-agent-review.yml`: open-source PR-Agent on Gemini
+    (`gemini-3.8-flash`) with a `GEMINI_API_KEY` secret from Google AI
+    Studio. Gemini's free tier lets Google use the prompts to improve its
+    products; acceptable because this repo is public.
+- Both are comment-only: a finding never fails the check, so neither can
+  block a merge on its own. Blocking on findings would need an extra,
+  untested failing step; left out until the reviews prove useful.
+- Both skip cleanly (job passes with a notice) until their secret is added.
+- Considered and skipped: Copilot code review (needs a paid Copilot plan,
+  comment-only), CodeRabbit and Sourcery (free only for public repos),
+  GitHub Models (retired July 2026), Gemini Code Assist's free GitHub app
+  (shut down July 2026), and a self-hosted runner on the home 3090
+  (GitHub advises against self-hosted runners on public repos).
+- Fork PRs get no secrets, so they get no AI review.
