@@ -41,7 +41,8 @@ A short log of notable decisions made in this repo and why.
     secret so it runs on the owner's Claude plan (works on Pro; Claude's
     managed Code Review product needs Team or Enterprise).
   - `pr-agent-review.yml`: open-source PR-Agent on Gemini
-    (`gemini-3.8-flash`) with a `GEMINI_API_KEY` secret from Google AI
+    (`gemini-3.8-flash`, falling back to `gemini-3.5-flash-lite` when
+    Gemini is busy) with a `GEMINI_API_KEY` secret from Google AI
     Studio. Gemini's free tier lets Google use the prompts to improve its
     products; acceptable because this repo is public.
 - Both are comment-only: a finding never fails the check, so neither can
