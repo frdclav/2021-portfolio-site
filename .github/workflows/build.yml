@@ -1,5 +1,9 @@
 name: Build
 
+# Required check on main (ruleset main-build-check matches the job name
+# "build", so keep it). The site is plain static files in site/, so "build"
+# means running the static checks in scripts/check-site.sh.
+
 on:
   pull_request:
     branches: [main]
@@ -12,10 +16,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "16"
-          cache: "npm"
-
-      - run: npm ci
-      - run: npm run build
+      - run: ./scripts/check-site.sh

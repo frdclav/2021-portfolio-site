@@ -68,3 +68,20 @@ A short log of notable decisions made in this repo and why.
 - DNS stays at Squarespace (Google Cloud DNS nameservers). The old Netlify
   site that used to serve frdc.info is being retired.
 - Repo is public, so Pages is free.
+
+## 2026-12-21 — Replace the old site with an under-construction page (#27)
+
+- frdc.info was serving the 2021 Gatsby site. Replaced it with one static
+  page in `site/` (name, a one-line under-construction note, a LinkedIn
+  link) plus a small `404.html`, until the real rebuild.
+- Removed the Gatsby app: `src/`, `static/`, `gatsby-*.js`, `package.json`
+  and `package-lock.json`. Plain HTML with inline CSS needs no build step
+  and no dependencies, and drops Gatsby 3's Node 12–16 requirement.
+- Moved `CNAME` from `static/` to `site/`.
+- The required `build` check now runs `scripts/check-site.sh` (files exist,
+  CNAME is `frdc.info`, each page has lang/title/viewport, tags are
+  balanced). Job name stays `build` so ruleset `main-build-check` still
+  matches.
+- `deploy-pages.yml` runs the same checks and publishes `site/` instead of
+  Gatsby's `public/`.
+- Old paths such as `/portfolio` now get the 404 page with a link home.
