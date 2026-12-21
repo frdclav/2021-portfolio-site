@@ -46,3 +46,7 @@ not committed.
 - Don't upgrade dependencies (Gatsby, React, Bootstrap, or anything else)
   unless the issue explicitly asks for it.
 - No design or hosting changes unless the issue asks for them.
+- PRs into `main` must pass the `Build` GitHub Actions check (runs on Node
+  16). No human approval is required — there's one maintainer, so PRs with
+  auto-merge enabled merge automatically once the build passes. Keep that in
+  mind when opening a PR: a green build will merge it without further review.
